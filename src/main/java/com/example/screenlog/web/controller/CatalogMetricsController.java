@@ -1,5 +1,6 @@
-package com.example.screenlog.service;
+package com.example.screenlog.web.controller;
 
+import com.example.screenlog.service.CatalogService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 

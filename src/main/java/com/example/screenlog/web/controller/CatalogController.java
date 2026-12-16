@@ -1,6 +1,5 @@
 package com.example.screenlog.web.controller;
 
-import com.example.screenlog.repository.MediaTitleRepository;
 import com.example.screenlog.service.CatalogService;
 import com.example.screenlog.service.WatchlistService;
 import jakarta.servlet.http.HttpSession;
@@ -13,14 +12,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class CatalogController {
     private final CatalogService catalogService;
     private final WatchlistService watchlistService;
-    private final MediaTitleRepository mediaTitleRepository;
 
     public CatalogController(CatalogService catalogService,
-                             WatchlistService watchlistService,
-                             MediaTitleRepository mediaTitleRepository) {
+                             WatchlistService watchlistService) {
         this.catalogService = catalogService;
         this.watchlistService = watchlistService;
-        this.mediaTitleRepository = mediaTitleRepository;
     }
 
     @GetMapping("/")
@@ -35,7 +31,7 @@ public class CatalogController {
                           Model model) {
         String userEmail = (String) session.getAttribute("userEmail");
         model.addAttribute("titles", catalogService.search(q, genre));
-        model.addAttribute("catalogSize", mediaTitleRepository.findAll().size());
+        model.addAttribute("catalogSize", catalogService.getCatalogSize());
         model.addAttribute("genres", catalogService.getGenres());
         model.addAttribute("query", q);
         model.addAttribute("selectedGenre", genre);
